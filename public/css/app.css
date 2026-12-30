@@ -1,0 +1,237 @@
+:root {
+    --sms-primary: #1F3A5F;
+    --sms-primary-hover: #172c49;
+    --sms-surface: #FFFFFF;
+    --sms-bg: #F3F5F9;
+    --sms-border: #DDE3EC;
+    --sms-head-bg: #E7EEF7;
+    --sms-text: #1C2533;
+    --sms-muted: #5A6778;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    background: var(--sms-bg);
+    color: var(--sms-text);
+    overflow-x: hidden;
+}
+
+.topbar {
+    background: var(--sms-primary);
+}
+
+.topbar-brand {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(16px, 2.2vw, 19px);
+    line-height: 1.3;
+}
+
+.topbar-brand:hover {
+    color: #E7EEF7;
+}
+
+h1 {
+    font-size: clamp(20px, 2.5vw, 24px);
+    font-weight: 600;
+    color: var(--sms-primary);
+    margin: 0;
+}
+
+.panel {
+    background: var(--sms-surface);
+    border: 1px solid var(--sms-border);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.panel-narrow {
+    max-width: 560px;
+    width: 100%;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--sms-primary);
+    --bs-btn-border-color: var(--sms-primary);
+    --bs-btn-hover-bg: var(--sms-primary-hover);
+    --bs-btn-hover-border-color: var(--sms-primary-hover);
+    --bs-btn-active-bg: var(--sms-primary-hover);
+    --bs-btn-active-border-color: var(--sms-primary-hover);
+}
+
+.students-table thead th {
+    background: var(--sms-head-bg);
+    color: var(--sms-primary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.students-table td {
+    word-break: break-word;
+}
+
+.students-table td[data-label="Phone"] {
+    white-space: nowrap;
+}
+
+.action-group {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+.pagination {
+    --bs-pagination-color: var(--sms-primary);
+    --bs-pagination-active-bg: var(--sms-primary);
+    --bs-pagination-active-border-color: var(--sms-primary);
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+/* Tablet adjustments (<= 767.98px) */
+@media (max-width: 991.98px) {
+    .panel {
+        padding: 18px;
+    }
+
+    .students-table {
+        font-size: 13.5px;
+    }
+
+    .students-table th,
+    .students-table td {
+        padding: 0.45rem 0.5rem;
+    }
+
+    .action-group {
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobile card-table layout (<= 575.98px) — zero horizontal overflow */
+@media (max-width: 575.98px) {
+    body {
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 14px;
+        border-radius: 6px;
+    }
+
+    .btn-mobile-full {
+        width: 100%;
+    }
+
+    .search-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .students-table,
+    .students-table tbody,
+    .students-table tr,
+    .students-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .students-table thead {
+        display: none;
+    }
+
+    .students-table {
+        border: none;
+    }
+
+    .students-table tr {
+        background: var(--sms-surface);
+        border: 1px solid var(--sms-border);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 8px 12px;
+    }
+
+    .students-table tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .students-table td {
+        border: none;
+        border-bottom: 1px solid #EEF2F7;
+        padding: 7px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        text-align: right;
+    }
+
+    .students-table td:last-child {
+        border-bottom: none;
+        display: block;
+        padding-top: 10px;
+        text-align: left;
+    }
+
+    .students-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--sms-primary);
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    .students-table td.empty-state {
+        display: block;
+        text-align: center;
+        padding: 16px 8px;
+    }
+
+    .students-table td.empty-state::before {
+        content: none;
+    }
+
+    .students-table td.actions-cell::before {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .action-group {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .action-group form {
+        display: flex !important;
+        width: 100%;
+    }
+
+    .action-group .btn {
+        width: 100%;
+        padding: 6px 8px;
+    }
+
+    .detail-table th {
+        width: 34%;
+        font-size: 13px;
+    }
+
+    .detail-table td {
+        word-break: break-word;
+        font-size: 14px;
+    }
+
+    .pagination {
+        justify-content: center;
+    }
+}

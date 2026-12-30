@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  
+  <style>
+    .title { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #1F3A5F; }
+    .subtitle { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .label { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #0F172A; }
+    .label-light { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #FFFFFF; }
+    .small { font: 400 10.5px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .small-light { font: 400 10px 'Segoe UI', Arial, sans-serif; fill: #E2E8F0; }
+    .mono { font: 500 10px Consolas, monospace; fill: #1E293B; }
+    .edge-label { font: 600 9.5px 'Segoe UI', Arial, sans-serif; fill: #1F3A5F; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F3A5F"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="920" height="340" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="24" y="30" class="title">Entity-Relationship (ER) Diagram — Database Schema</text>
+  <text x="24" y="48" class="subtitle">Core Domain Entity (students) alongside Laravel Framework Infrastructure Tables (users, sessions, cache, jobs)</text>
+
+  <!-- Core Domain Table: students -->
+  <rect x="30" y="80" width="290" height="222" rx="8" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="80" width="290" height="34" rx="8" fill="#1F3A5F"/>
+  <rect x="30" y="100" width="290" height="14" fill="#1F3A5F"/>
+  <text x="175" y="102" text-anchor="middle" class="label-light">students  (CORE DOMAIN)</text>
+
+  <text x="46" y="138" class="mono">PK  id</text><text x="178" y="138" class="small">BIGINT UNSIGNED, AI</text>
+  <line x1="42" y1="148" x2="308" y2="148" stroke="#E2E8F0"/>
+  <text x="46" y="168" class="mono">    name</text><text x="178" y="168" class="small">VARCHAR(255) NOT NULL</text>
+  <line x1="42" y1="178" x2="308" y2="178" stroke="#E2E8F0"/>
+  <text x="46" y="198" class="mono">UQ  email</text><text x="178" y="198" class="small">VARCHAR(255) UNIQUE</text>
+  <line x1="42" y1="208" x2="308" y2="208" stroke="#E2E8F0"/>
+  <text x="46" y="228" class="mono">    phone</text><text x="178" y="228" class="small">VARCHAR(15) NOT NULL</text>
+  <line x1="42" y1="238" x2="308" y2="238" stroke="#E2E8F0"/>
+  <text x="46" y="258" class="mono">    course</text><text x="178" y="258" class="small">VARCHAR(255) NOT NULL</text>
+  <line x1="42" y1="268" x2="308" y2="268" stroke="#E2E8F0"/>
+  <text x="46" y="288" class="mono">    created_at / updated_at</text><text x="235" y="288" class="small">TIMESTAMP</text>
+
+  <!-- Separator -->
+  <line x1="350" y1="74" x2="350" y2="308" stroke="#94A3B8" stroke-dasharray="5,5"/>
+  <text x="628" y="76" text-anchor="middle" class="edge-label">LARAVEL FRAMEWORK SYSTEM TABLES</text>
+
+  <!-- users -->
+  <rect x="382" y="92" width="220" height="100" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+  <rect x="382" y="92" width="220" height="26" rx="6" fill="#475569"/>
+  <rect x="382" y="108" width="220" height="10" fill="#475569"/>
+  <text x="492" y="110" text-anchor="middle" class="label-light">users</text>
+  <text x="394" y="138" class="mono">PK  id (BIGINT)</text>
+  <text x="394" y="155" class="mono">UQ  email (VARCHAR 255)</text>
+  <text x="394" y="172" class="mono">    name, password, timestamps</text>
+
+  <!-- sessions -->
+  <rect x="656" y="92" width="234" height="100" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+  <rect x="656" y="92" width="234" height="26" rx="6" fill="#475569"/>
+  <rect x="656" y="108" width="234" height="10" fill="#475569"/>
+  <text x="773" y="110" text-anchor="middle" class="label-light">sessions</text>
+  <text x="668" y="138" class="mono">PK  id (VARCHAR)</text>
+  <text x="668" y="155" class="mono">FK  user_id (NULLABLE)</text>
+  <text x="668" y="172" class="mono">    payload, last_activity</text>
+
+  <!-- 1..N relationship line users -> sessions -->
+  <line x1="602" y1="148" x2="656" y2="148" stroke="#64748B" stroke-width="1.4"/>
+  <text x="610" y="141" class="edge-label">1</text>
+  <text x="642" y="141" class="edge-label">0..*</text>
+
+  <!-- cache -->
+  <rect x="382" y="216" width="220" height="86" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+  <rect x="382" y="216" width="220" height="26" rx="6" fill="#64748B"/>
+  <rect x="382" y="232" width="220" height="10" fill="#64748B"/>
+  <text x="492" y="234" text-anchor="middle" class="label-light">cache / cache_locks</text>
+  <text x="394" y="262" class="mono">PK  key (VARCHAR)</text>
+  <text x="394" y="279" class="mono">    value (MEDIUMTEXT), expiration</text>
+
+  <!-- jobs -->
+  <rect x="656" y="216" width="234" height="86" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+  <rect x="656" y="216" width="234" height="26" rx="6" fill="#64748B"/>
+  <rect x="656" y="232" width="234" height="10" fill="#64748B"/>
+  <text x="773" y="234" text-anchor="middle" class="label-light">jobs / failed_jobs</text>
+  <text x="668" y="262" class="mono">PK  id (BIGINT)</text>
+  <text x="668" y="279" class="mono">    queue, payload, attempts</text>
+
+  <text x="30" y="324" class="small">Note: No foreign key exists between users and students in v1.0 because authentication/RBAC is out of scope for the current release.</text>
+</svg>

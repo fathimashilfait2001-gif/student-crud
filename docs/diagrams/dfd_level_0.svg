@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240">
+  
+  <style>
+    .title { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #1F3A5F; }
+    .subtitle { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .label { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #0F172A; }
+    .label-light { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #FFFFFF; }
+    .small { font: 400 10.5px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .small-light { font: 400 10px 'Segoe UI', Arial, sans-serif; fill: #E2E8F0; }
+    .mono { font: 500 10px Consolas, monospace; fill: #1E293B; }
+    .edge-label { font: 600 9.5px 'Segoe UI', Arial, sans-serif; fill: #1F3A5F; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F3A5F"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="880" height="240" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="24" y="30" class="title">Data Flow Diagram — Level 0 (Context Diagram)</text>
+  <text x="24" y="48" class="subtitle">System boundary, external entity, and primary input/output data flows</text>
+
+  <!-- External Entity -->
+  <rect x="52" y="96" width="170" height="84" rx="4" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2" filter="url(#shadow)"/>
+  <text x="137" y="132" text-anchor="middle" class="label">Admin / Staff User</text>
+  <text x="137" y="150" text-anchor="middle" class="small">(Browser Client)</text>
+
+  <!-- Process 0 -->
+  <circle cx="445" cy="138" r="70" fill="#1F3A5F" filter="url(#shadow)"/>
+  <text x="445" y="124" text-anchor="middle" class="small-light">Process 0</text>
+  <text x="445" y="142" text-anchor="middle" class="label-light">Student Management</text>
+  <text x="445" y="159" text-anchor="middle" class="label-light">System (Laravel)</text>
+
+  <!-- Data Store -->
+  <line x1="650" y1="106" x2="830" y2="106" stroke="#1F3A5F" stroke-width="2"/>
+  <line x1="650" y1="170" x2="830" y2="170" stroke="#1F3A5F" stroke-width="2"/>
+  <line x1="650" y1="106" x2="650" y2="170" stroke="#1F3A5F" stroke-width="2"/>
+  <text x="740" y="134" text-anchor="middle" class="label">D1: Students DB</text>
+  <text x="740" y="152" text-anchor="middle" class="small">SQLite / MySQL</text>
+
+  <!-- Flows -->
+  <line x1="222" y1="120" x2="372" y2="120" stroke="#1F3A5F" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="297" y="112" text-anchor="middle" class="edge-label">Student Data / Search / Actions</text>
+
+  <line x1="372" y1="158" x2="222" y2="158" stroke="#1F3A5F" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="297" y="176" text-anchor="middle" class="edge-label">Paginated List / Details / Alerts</text>
+
+  <line x1="515" y1="122" x2="648" y2="122" stroke="#1F3A5F" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="582" y="114" text-anchor="middle" class="edge-label">Create / Update / Delete</text>
+
+  <line x1="648" y1="154" x2="515" y2="154" stroke="#1F3A5F" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="582" y="171" text-anchor="middle" class="edge-label">Student Records</text>
+</svg>
